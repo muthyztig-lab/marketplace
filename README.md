@@ -4,12 +4,6 @@ A clean, fast marketplace where people can buy and sell anything — electronics
 
 ---
 
-## Live Demo
-
-[https://market-demo-omega.vercel.app/](https://market-demo-omega.vercel.app/)
-
----
-
 ## What's inside
 
 ### For buyers
