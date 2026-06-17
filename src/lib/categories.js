@@ -1,0 +1,225 @@
+import {
+  IconLaptop, IconCar, IconShirt, IconBriefcase, IconWrench,
+  IconBook, IconGamepad, IconGift, IconGrid,
+  IconBuilding, IconFurniture, IconSport, IconBaby,
+} from '../components/Icons';
+
+// this is the main categories config — everything about categories lives here
+//
+// to add a new category: copy one of the blocks below, give it a unique slug,
+// pick an icon from Icons.jsx, and define the attrs (fields shown on listing page)
+//
+// each attr has:
+//   key       — unique id, saved to the database
+//   label     — what the user sees
+//   type      — 'select' (dropdown) or 'text' (free input)
+//   filter    — how it shows up in search filters
+//   options   — list of choices (only for select type)
+//   placeholder — hint text (only for text type)
+
+export const CATEGORIES = [
+  {
+    slug: 'tech', name: 'Electronics', Icon: IconLaptop,
+    attrs: [
+      { key: 'type', label: 'Device Type', type: 'select', filter: 'select',
+        options: ['Smartphone', 'Laptop', 'Tablet', 'Desktop PC', 'Monitor', 'TV', 'Camera', 'Lens', 'Headphones / Earbuds', 'Speakers', 'Smartwatch', 'Smart Home', 'Networking', 'Storage / SSD', 'Gaming Console', 'Printer / Scanner', 'Other'] },
+      { key: 'brand', label: 'Brand', type: 'text', filter: 'text', placeholder: 'Apple, Samsung, Sony...' },
+      { key: 'model', label: 'Model', type: 'text', filter: 'text', placeholder: 'iPhone 15, Galaxy S24...' },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['Brand new (sealed)', 'Like new', 'Good', 'Fair', 'For parts / not working'] },
+      { key: 'storage', label: 'Storage / RAM', type: 'select', filter: 'select',
+        options: ['N/A', '64 GB', '128 GB', '256 GB', '512 GB', '1 TB', '2 TB', '8 GB RAM', '16 GB RAM', '32 GB RAM', '64 GB RAM'] },
+      { key: 'color', label: 'Color', type: 'text', filter: 'text', placeholder: 'Black, White, Silver...' },
+      { key: 'warranty', label: 'Warranty', type: 'select', filter: 'select',
+        options: ['No warranty', 'Under 6 months', '6–12 months', '1+ year'] },
+      { key: 'with_box', label: 'Original Box', type: 'select', filter: 'select',
+        options: ['Yes', 'No'] },
+    ],
+  },
+  {
+    slug: 'auto', name: 'Vehicles', Icon: IconCar,
+    attrs: [
+      { key: 'vehicle_type', label: 'Vehicle Type', type: 'select', filter: 'select',
+        options: ['Car', 'Motorcycle', 'Truck', 'Van', 'Bus', 'Boat', 'Bicycle', 'E-Scooter', 'ATV / Quad', 'Trailer', 'Other'] },
+      { key: 'brand', label: 'Make', type: 'select', filter: 'select',
+        options: ['Audi', 'BMW', 'Chevrolet', 'Citroën', 'Dodge', 'Ferrari', 'Fiat', 'Ford', 'Honda', 'Hyundai', 'Jeep', 'Kia', 'Land Rover', 'Lexus', 'Mazda', 'Mercedes-Benz', 'Mitsubishi', 'Nissan', 'Opel / Vauxhall', 'Peugeot', 'Porsche', 'Renault', 'Seat', 'Skoda', 'Subaru', 'Suzuki', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo', 'Other'] },
+      { key: 'model', label: 'Model', type: 'text', filter: 'text', placeholder: 'Corolla, Golf, 3 Series...' },
+      { key: 'year', label: 'Year', type: 'text', filter: 'range', placeholder: '2018' },
+      { key: 'mileage', label: 'Mileage (km)', type: 'text', filter: 'range', placeholder: '120000' },
+      { key: 'fuel', label: 'Fuel Type', type: 'select', filter: 'select',
+        options: ['Petrol', 'Diesel', 'Electric', 'Hybrid (Petrol)', 'Hybrid (Diesel)', 'Plug-in Hybrid', 'LPG / Gas', 'Hydrogen'] },
+      { key: 'transmission', label: 'Transmission', type: 'select', filter: 'select',
+        options: ['Manual', 'Automatic', 'Semi-automatic / DCT', 'CVT'] },
+      { key: 'drive', label: 'Drive', type: 'select', filter: 'select',
+        options: ['FWD', 'RWD', 'AWD / 4WD'] },
+      { key: 'body', label: 'Body Type', type: 'select', filter: 'select',
+        options: ['Sedan', 'Hatchback', 'SUV / Crossover', 'Estate / Wagon', 'Minivan / MPV', 'Coupe', 'Convertible / Cabriolet', 'Pickup', 'Van'] },
+      { key: 'engine', label: 'Engine', type: 'text', filter: 'text', placeholder: '2.0L, 150hp...' },
+      { key: 'color', label: 'Color', type: 'text', filter: 'text', placeholder: 'Black, White, Silver...' },
+      { key: 'doors', label: 'Doors', type: 'select', filter: 'select',
+        options: ['2', '3', '4', '5'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['Excellent — no damage', 'Good — minor wear', 'Needs minor repair', 'Needs major repair', 'For parts'] },
+    ],
+  },
+  {
+    slug: 'realestate', name: 'Real Estate', Icon: IconBuilding,
+    attrs: [
+      { key: 'deal_type', label: 'Listing Type', type: 'select', filter: 'select',
+        options: ['For Sale', 'For Rent', 'Short-term Rent', 'Room for Rent', 'Roommate Wanted'] },
+      { key: 'property_type', label: 'Property Type', type: 'select', filter: 'select',
+        options: ['Apartment', 'House / Villa', 'Studio', 'Room', 'Office', 'Commercial Space', 'Garage', 'Land / Plot', 'Other'] },
+      { key: 'rooms', label: 'Rooms', type: 'select', filter: 'select',
+        options: ['Studio', '1', '2', '3', '4', '5', '6+'] },
+      { key: 'area', label: 'Area (m²)', type: 'text', filter: 'range', placeholder: '65' },
+      { key: 'floor', label: 'Floor', type: 'text', filter: 'text', placeholder: '3 of 9' },
+      { key: 'furnished', label: 'Furnished', type: 'select', filter: 'select',
+        options: ['Fully furnished', 'Partially furnished', 'Unfurnished'] },
+      { key: 'parking', label: 'Parking', type: 'select', filter: 'select',
+        options: ['Yes — included', 'Yes — extra cost', 'No'] },
+      { key: 'pets', label: 'Pets Allowed', type: 'select', filter: 'select',
+        options: ['Yes', 'No', 'Negotiable'] },
+      { key: 'utilities', label: 'Utilities', type: 'select', filter: 'select',
+        options: ['Included in price', 'Not included', 'Partially included'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New build', 'Renovated', 'Good condition', 'Needs cosmetic work', 'Needs full renovation'] },
+    ],
+  },
+  {
+    slug: 'clothes', name: 'Clothing', Icon: IconShirt,
+    attrs: [
+      { key: 'gender', label: 'For', type: 'select', filter: 'select',
+        options: ['Men', 'Women', 'Unisex', 'Boys', 'Girls', 'Baby'] },
+      { key: 'clothing_type', label: 'Category', type: 'select', filter: 'select',
+        options: ['Coats & Jackets', 'Hoodies & Sweatshirts', 'T-Shirts & Tops', 'Shirts & Blouses', 'Jeans & Trousers', 'Shorts', 'Dresses & Skirts', 'Suits & Blazers', 'Sportswear', 'Activewear', 'Underwear & Socks', 'Swimwear', 'Shoes & Sneakers', 'Boots & Heels', 'Bags', 'Accessories', 'Other'] },
+      { key: 'size', label: 'Size', type: 'select', filter: 'select',
+        options: ['XS (32–34)', 'S (36–38)', 'M (40–42)', 'L (44–46)', 'XL (48–50)', 'XXL (52–54)', 'XXXL (56+)', 'One size', 'EU 35', 'EU 36', 'EU 37', 'EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45', 'EU 46', 'US 4', 'US 5', 'US 6', 'US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12', 'US 13'] },
+      { key: 'brand', label: 'Brand', type: 'text', filter: 'text', placeholder: 'Zara, Nike, Adidas, H&M...' },
+      { key: 'color', label: 'Color', type: 'text', filter: 'text', placeholder: 'Black, White, Blue...' },
+      { key: 'material', label: 'Material', type: 'text', filter: 'text', placeholder: 'Cotton, Leather, Wool...' },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New with tags', 'New without tags', 'Like new', 'Good', 'Fair'] },
+      { key: 'season', label: 'Season', type: 'select', filter: 'select',
+        options: ['Summer', 'Winter', 'Spring / Autumn', 'All seasons'] },
+    ],
+  },
+  {
+    slug: 'furniture', name: 'Home & Furniture', Icon: IconFurniture,
+    attrs: [
+      { key: 'furniture_type', label: 'Category', type: 'select', filter: 'select',
+        options: ['Sofa & Armchair', 'Bed & Mattress', 'Wardrobe & Closet', 'Table & Desk', 'Chair & Stool', 'Shelf & Bookcase', 'TV Stand & Cabinet', 'Dresser & Nightstand', 'Kitchen Furniture', 'Office Furniture', 'Outdoor Furniture', 'Lighting', 'Décor & Art', 'Bedding & Curtains', 'Appliances', 'Tools', 'Other'] },
+      { key: 'brand', label: 'Brand', type: 'text', filter: 'text', placeholder: 'IKEA, Ashley, Wayfair...' },
+      { key: 'material', label: 'Material', type: 'text', filter: 'text', placeholder: 'Wood, Metal, Fabric...' },
+      { key: 'color', label: 'Color', type: 'text', filter: 'text', placeholder: 'White, Oak, Black...' },
+      { key: 'dimensions', label: 'Dimensions', type: 'text', filter: 'text', placeholder: '200×90cm or L×W×H' },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['Brand new', 'Like new', 'Good', 'Fair', 'Needs repair'] },
+      { key: 'assembly', label: 'Assembly Required', type: 'select', filter: 'select',
+        options: ['No — ready to use', 'Yes — easy', 'Yes — complex'] },
+    ],
+  },
+  {
+    slug: 'sports', name: 'Sports & Outdoors', Icon: IconSport,
+    attrs: [
+      { key: 'sport_type', label: 'Sport / Activity', type: 'select', filter: 'select',
+        options: ['Fitness & Gym', 'Cycling', 'Running', 'Swimming', 'Football / Soccer', 'Basketball', 'Tennis', 'Skiing / Snowboard', 'Yoga & Pilates', 'Martial Arts', 'Climbing', 'Fishing', 'Hunting', 'Hiking & Camping', 'Water Sports', 'Winter Sports', 'Team Sports', 'Other'] },
+      { key: 'item_type', label: 'Item Type', type: 'select', filter: 'select',
+        options: ['Equipment', 'Clothing', 'Shoes', 'Accessories', 'Nutrition / Supplements', 'Other'] },
+      { key: 'brand', label: 'Brand', type: 'text', filter: 'text', placeholder: 'Nike, Adidas, Trek...' },
+      { key: 'size', label: 'Size / Specs', type: 'text', filter: 'text', placeholder: 'M, 42, 29", 26kg...' },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New', 'Like new', 'Good', 'Fair', 'For parts'] },
+    ],
+  },
+  {
+    slug: 'kids', name: 'Baby & Kids', Icon: IconBaby,
+    attrs: [
+      { key: 'kids_type', label: 'Category', type: 'select', filter: 'select',
+        options: ['Clothing', 'Shoes', 'Toys', 'Stroller / Car seat', 'Crib & Furniture', 'Feeding', 'Bath & Care', 'Books & Learning', 'School Supplies', 'Sports', 'Other'] },
+      { key: 'age', label: 'Age', type: 'select', filter: 'select',
+        options: ['0–3 months', '3–6 months', '6–12 months', '1–2 years', '2–3 years', '3–5 years', '5–7 years', '7–10 years', '10–14 years', '14+ years'] },
+      { key: 'brand', label: 'Brand', type: 'text', filter: 'text', placeholder: 'LEGO, Chicco, Bugaboo...' },
+      { key: 'gender', label: 'For', type: 'select', filter: 'select',
+        options: ['Boys', 'Girls', 'Unisex'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New', 'Like new', 'Good', 'Fair'] },
+    ],
+  },
+  {
+    slug: 'jobs', name: 'Jobs', Icon: IconBriefcase,
+    attrs: [
+      { key: 'employment', label: 'Employment Type', type: 'select', filter: 'select',
+        options: ['Full-time', 'Part-time', 'Freelance / Contract', 'Internship', 'Seasonal', 'Volunteer'] },
+      { key: 'industry', label: 'Industry', type: 'select', filter: 'select',
+        options: ['IT & Software', 'Design & Creative', 'Marketing & Sales', 'Finance & Accounting', 'Legal', 'Healthcare & Medicine', 'Education', 'Engineering', 'Retail & E-commerce', 'Hospitality & Tourism', 'Transportation & Logistics', 'Construction', 'Manufacturing', 'Administration', 'Customer Support', 'Other'] },
+      { key: 'experience', label: 'Experience Required', type: 'select', filter: 'select',
+        options: ['No experience', 'Under 1 year', '1–3 years', '3–5 years', '5+ years'] },
+      { key: 'schedule', label: 'Schedule', type: 'select', filter: 'select',
+        options: ['Standard (9–5)', 'Flexible hours', 'Shift work', 'Weekends only'] },
+      { key: 'remote', label: 'Work Format', type: 'select', filter: 'select',
+        options: ['On-site', 'Remote', 'Hybrid'] },
+      { key: 'salary', label: 'Salary Range', type: 'text', filter: 'text', placeholder: '$3000–$5000 / month' },
+    ],
+  },
+  {
+    slug: 'services', name: 'Services', Icon: IconWrench,
+    attrs: [
+      { key: 'service_type', label: 'Service Category', type: 'select', filter: 'select',
+        options: ['Repair & Maintenance', 'Construction & Renovation', 'Cleaning', 'Beauty & Wellness', 'Massage & Spa', 'Tutoring & Education', 'IT & Tech Support', 'Web & Design', 'Transport & Moving', 'Photography & Video', 'Legal & Notary', 'Accounting & Finance', 'Pet Care', 'Childcare', 'Events & Entertainment', 'Other'] },
+      { key: 'remote', label: 'Format', type: 'select', filter: 'select',
+        options: ['On-site only', 'Remote / Online', 'Both'] },
+      { key: 'experience', label: 'Experience', type: 'select', filter: 'select',
+        options: ['Under 1 year', '1–3 years', '3–5 years', '5–10 years', '10+ years'] },
+      { key: 'pricing', label: 'Pricing Model', type: 'select', filter: 'select',
+        options: ['Hourly rate', 'Fixed price', 'Per project', 'By estimate', 'Free consultation'] },
+      { key: 'availability', label: 'Availability', type: 'select', filter: 'select',
+        options: ['Weekdays', 'Weekends', 'Any day', 'By appointment'] },
+    ],
+  },
+  {
+    slug: 'books', name: 'Books & Media', Icon: IconBook,
+    attrs: [
+      { key: 'media_type', label: 'Type', type: 'select', filter: 'select',
+        options: ['Book', 'Textbook', 'Magazine', 'Comic / Manga', 'Music — Vinyl / CD', 'Movie — DVD / Blu-ray', 'Other'] },
+      { key: 'genre', label: 'Genre / Subject', type: 'select', filter: 'select',
+        options: ['Fiction', 'Non-fiction', 'Science & Technology', 'History & Politics', 'Biography', 'Self-help', 'Business & Finance', 'Art & Design', 'Travel', 'Cooking', 'Children', 'Academic / Textbook', 'Other'] },
+      { key: 'author', label: 'Author', type: 'text', filter: 'text', placeholder: 'First Last' },
+      { key: 'language', label: 'Language', type: 'select', filter: 'select',
+        options: ['English', 'German', 'French', 'Spanish', 'Polish', 'Ukrainian', 'Russian', 'Italian', 'Portuguese', 'Other'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New', 'Like new', 'Good', 'Fair', 'Worn'] },
+      { key: 'publisher', label: 'Publisher / Year', type: 'text', filter: 'text', placeholder: 'Penguin, 2021' },
+    ],
+  },
+  {
+    slug: 'gaming', name: 'Gaming', Icon: IconGamepad,
+    attrs: [
+      { key: 'platform', label: 'Platform', type: 'select', filter: 'select',
+        options: ['PC', 'PlayStation 5', 'PlayStation 4', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'Nintendo Switch Lite', 'Steam Deck', 'Mobile', 'Retro / Other'] },
+      { key: 'gaming_type', label: 'Item Type', type: 'select', filter: 'select',
+        options: ['Game (physical)', 'Game (digital / key)', 'Console', 'Controller / Gamepad', 'Headset', 'Steering wheel / Joystick', 'Gaming Chair', 'Gaming PC / Laptop', 'Accessory', 'Account', 'Other'] },
+      { key: 'genre', label: 'Genre', type: 'select', filter: 'select',
+        options: ['Action / Adventure', 'RPG', 'FPS / Shooter', 'Strategy', 'Sports', 'Racing', 'Fighting', 'Horror', 'Puzzle', 'Simulation', 'MMORPG', 'Other'] },
+      { key: 'region', label: 'Region', type: 'select', filter: 'select',
+        options: ['Region Free', 'EUR (PAL)', 'USA (NTSC)', 'Global'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New (sealed)', 'Like new', 'Good', 'Fair'] },
+    ],
+  },
+  {
+    slug: 'free', name: 'Free Stuff', Icon: IconGift,
+    attrs: [
+      { key: 'free_type', label: 'Item Category', type: 'select', filter: 'select',
+        options: ['Electronics', 'Furniture', 'Clothing', 'Books', 'Toys & Kids', 'Sports', 'Plants', 'Food & Drinks', 'Building Materials', 'Other'] },
+      { key: 'condition', label: 'Condition', type: 'select', filter: 'select',
+        options: ['New', 'Like new', 'Good', 'Fair'] },
+      { key: 'reason', label: 'Reason for giving', type: 'select', filter: 'select',
+        options: ['Moving', 'Upgrade', 'Decluttering', 'No longer needed', 'Other'] },
+      { key: 'pickup', label: 'Pickup', type: 'select', filter: 'select',
+        options: ['Self-pickup only', 'Can arrange delivery', 'Can ship (buyer pays)'] },
+    ],
+  },
+];
+
+export const getCategory = (slug) => CATEGORIES.find(c => c.slug === slug);
+export { IconGrid };
